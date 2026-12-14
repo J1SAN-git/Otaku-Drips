@@ -1,8 +1,4 @@
-<?php
-include 'includes/header.php';
 
-$isLoggedIn = isset($_SESSION['customer_id']) ? 'true' : 'false';
-?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,13 +6,42 @@ $isLoggedIn = isset($_SESSION['customer_id']) ? 'true' : 'false';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product - Otaku Drips</title>
+    <style>
+        .qty-btn {
+            background-color: #ffcc00; 
+            color: black;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+
+        .qty-btn:hover {
+            background-color: #ffcc00; 
+        }
+
+        #productQty {
+            width: 50px;
+            text-align: center;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            outline: none;
+        }
+    </style>
     <link rel="stylesheet" href="styles/home.css">
     <link rel="stylesheet" href="styles/product.css">
 </head>
 
 <body>
+    <?php include 'includes/header.php'; ?>
+    <?php
+    $isLoggedIn = isset($_SESSION['customer_id']) ? 'true' : 'false';
+    ?>
     <script>
-        // make login status available to JS
         const isLoggedIn = <?php echo $isLoggedIn; ?>;
     </script>
 
@@ -29,119 +54,122 @@ $isLoggedIn = isset($_SESSION['customer_id']) ? 'true' : 'false';
                     <!-- thumbnails dynamically injected -->
                 </div>
             </div>
-            <div class="product-actions">
-                <!-- Place Order Form -->
-                <form action="place_order.php" method="POST" id="order-form">
-                    <!-- Hidden fields for product info -->
-                    <input type="hidden" name="product_id" id="product-id" value="101">
-                    <input type="hidden" name="product_name" id="product-name" value="Naruto Hoodie">
-                    <input type="hidden" name="product_price" id="product-price-input" value="1200">
 
-                    <!-- Size options inside form -->
-                    <div class="size-selection">
-                        <h3>Select Size</h3>
-                        <div class="size-options">
-                            <input type="radio" name="size" id="size-s" value="s" required>
-                            <label for="size-s" class="size-btn">S</label>
+            <div class="product-details">
+                <h1 id="product-title"></h1>
+                <span class="series-tag" id="product-category"></span>
 
-                            <input type="radio" name="size" id="size-m" value="m">
-                            <label for="size-m" class="size-btn">M</label>
+                <div class="price-container">
+                    <span class="current-price" id="product-price"></span>
+                    <span class="original-price" id="original-price"></span>
+                    <span class="discount-badge" id="discount-percent"></span>
+                </div>
 
-                            <input type="radio" name="size" id="size-l" value="l">
-                            <label for="size-l" class="size-btn">L</label>
+                <div class="size-selection">
+                    <h3>Select Size</h3>
+                    <div class="size-options">
+                        <input type="radio" name="size" id="size-s" class="size-radio" value="s">
+                        <label for="size-s" class="size-btn">S</label>
 
-                            <input type="radio" name="size" id="size-xl" value="xl">
-                            <label for="size-xl" class="size-btn">XL</label>
+                        <input type="radio" name="size" id="size-m" class="size-radio" value="m">
+                        <label for="size-m" class="size-btn">M</label>
 
-                            <input type="radio" name="size" id="size-xxl" value="xxl">
-                            <label for="size-xxl" class="size-btn">XXL</label>
-                        </div>
+                        <input type="radio" name="size" id="size-l" class="size-radio" value="l">
+                        <label for="size-l" class="size-btn">L</label>
+
+                        <input type="radio" name="size" id="size-xl" class="size-radio" value="xl">
+                        <label for="size-xl" class="size-btn">XL</label>
+
+                        <input type="radio" name="size" id="size-xxl" class="size-radio" value="xxl">
+                        <label for="size-xxl" class="size-btn">XXL</label>
                     </div>
+                </div>
 
-                    <label for="quantity">Quantity:</label>
-                    <input type="number" name="quantity" value="1" min="1">
+                <div class="quantity-selector">
+                    <h3>Quantity:</h3> 
+                    <button type="button" class="qty-btn" id="decreaseQty">-</button> 
+                    <input type="number" id="productQty" value="1" min="1"> 
+                    <button type="button" class="qty-btn" id="increaseQty">+</button>
+                </div>
 
-                    <button type="submit" class="add-to-cart">Place Order</button>
-                </form>
+
+
+                <div class="product-actions">
+                    <button id="add-to-cart-btn" class="add-to-cart">Add to Cart</button>
+                </div>
+
+                <div class="product-description">
+                    <h3>Description</h3>
+                    <p id="product-desc"></p>
+                </div>
             </div>
-
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-brand">
-                <h2>Otaku Drips</h2>
-                <p>Unleash your anime style.</p>
-            </div>
-
-            <div class="footer-links">
-                <div>
-                    <h4>Shop</h4>
-                    <ul <li><a href="shop.php#all">All Products</a></li>
-                        <li><a href="wishlist.html">Wishlist</a></li>
-                        <li><a href="order-tracking.php">Order Tracking</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4>Support</h4>
-                    <ul>
-                        <li><a href="contact.html">Contact</a></li>
-                        <li><a href="shipping-info.html">Shipping Info</a></li>
-                        <li><a href="return-policy.html">Return Policy</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4>Legal</h4>
-                    <ul>
-                        <li><a href="privacy.html">Privacy Policy</a></li>
-                        <li><a href="terms.html">Terms & Conditions</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>© 2025 Otaku Drips. All Rights Reserved.</p>
-        </div>
-    </footer>
+    <?php include 'includes/footer.php'; ?>
 
     <!-- Scripts -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const addToCartBtn = document.getElementById("add-to-cart-btn");
-            const wishlistBtn = document.querySelector(".wishlist-btn");
 
-            if (addToCartBtn) {
-                addToCartBtn.addEventListener("click", (e) => {
-                    if (!isLoggedIn) {
-                        e.preventDefault();
-                        window.location.href = "login.php";
-                        return;
-                    }
-                    // If logged in, run Add to Cart logic
-                    console.log("Adding to cart...");
-                });
-            }
+            addToCartBtn.addEventListener("click", (e) => {
+                if (!isLoggedIn) { 
+                    e.preventDefault(); 
+                    window.location.href = "login.php"; 
+                    return; 
+                }
 
-            if (wishlistBtn) {
-                wishlistBtn.addEventListener("click", (e) => {
-                    if (!isLoggedIn) {
-                        e.preventDefault();
-                        window.location.href = "login.php";
-                        return;
+                const productId = new URLSearchParams(window.location.search).get("id");
+                const size = document.querySelector("input[name='size']:checked")?.value;
+                const qty = document.getElementById("productQty").value;
+
+                if (!size) {
+                    alert("Please select a size.");
+                    return;
+                }
+
+                if (!productId) {
+                    alert("Product ID missing!");
+                    return;
+                }
+
+                fetch("add-to-cart.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        product_id: productId,
+                        size: size,
+                        qty: parseInt(qty)
+                    })
+                })
+                .then(res => res.json().catch(() => null))
+                .then(data => {
+                    console.log("Server response:", data);
+                    if (data && data.success) {
+                        alert("Added to cart!");
+                        const cartCount = document.getElementById("cart-count");
+                        if (cartCount) cartCount.textContent = data.cart_count;
+                    } else {
+                        alert("Failed to add to cart");
                     }
-                    // If logged in, run Wishlist logic
-                    console.log("Adding to wishlist...");
-                });
-            }
+                })
+                .catch(err => console.error("Fetch error:", err));
+            });
         });
-    </script>
 
-    <script type="module" src="scripts/product-data.js"></script>
+        const qtyInput = document.getElementById("productQty");
+            document.getElementById("decreaseQty").onclick = () => {
+                if (qtyInput.value > 1) qtyInput.value--;
+            };
+            document.getElementById("increaseQty").onclick = () => {
+                qtyInput.value++;
+            };
+        </script>
+
+
     <script type="module" src="scripts/product.js"></script>
 </body>
 
